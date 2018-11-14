@@ -76,6 +76,20 @@ The first use case is rather simple, extract the `tagetUPN` extended property
 ... | jmespath output=targetUPN "ExtendedProperties[?Name=='targetUPN'].Value"
 ```
 
+### Extract all the ExtendedProperties into their own fields
+```
+... | jmespath output=ep.* "unroll(ExtendedProperties, 'Name', 'Value')"
+```
+
+Output:
+
+| **field** | **value** |
+|------|-----|
+|ep.actorObjectClass| User |
+|ep.actorUPN | john@``example.com |
+|ep.targetUPN | jane@``example.com" |
+|ep.targetIncludedUpdatedProperties| ["StrongAuthenticationRequirement"] |
+|ep.targetUpdatedProperties| [{"Name":"StrongAuthenticationRequirement","OldValue":[],"NewValue":[{"RelyingParty":\...} |
 ### Extract the nested JSON
 Pull out the `targetUpdatedProperties` Value and parse it
 ```
@@ -89,7 +103,7 @@ Here's an updated example that grabs the first `NewValue` from the nested JSON c
 
 And the output looks like this:
 
-| field | value |
+| **field** | **value** |
 |------|-----|
 | new_prop_values.RelyingParty | * |
 | new_prop_values.State | 1 |
@@ -99,8 +113,8 @@ And the output looks like this:
 ### Trick to extract multiple fields at once
 Use a single `jmespath` command to extract multiple fields at once to avoid multiple search command executions:
 
-```| jmespath output=ep.*UPN "{target:ExtendedProperties[?Name=='targetUPN'].Value, actor:ExtendedProperties[?Name=='actorUPN'].Value}"
-```
+    ... | jmespath output=ep.*UPN "{target:ExtendedProperties[?Name=='targetUPN'].Value|[0], actor:ExtendedProperties[?Name=='actorUPN'].Value|[0]}"
+
 Note:  This results in `ep.targetUPN` and `ep.actorUPN`, but both are an array with a single string element.  Needs some review.
 
 
