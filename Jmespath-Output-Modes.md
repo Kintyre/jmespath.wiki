@@ -46,7 +46,7 @@ In wildcared mode, if a non-hash object is returned by your expression, then the
 
 The `jmsepath` search command will attempt to sanitize key names that are inappropriate for Splunk field names.  This could result in data loss (if your data contains both the keys "My Field" and "My-Field" in the same hash) and things like dots (`.`) in your field name could be handled in ways that aren't idea.  If you have thoughts on how to do it better, feel free to send bug reports and feature requests!  Pull requests welcome!
 
-### This this out yourself
+### Try it yourself
 
 Playaround with different values of `output` and see how the results change:
 ```
