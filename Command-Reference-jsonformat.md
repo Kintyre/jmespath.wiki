@@ -26,3 +26,7 @@ Another use case is normalizing JSON representations for comparison purposes.
 Note:  This is an unsupported feature.
 
 By default, input is expected to be `json`.   However, this command can be used to parse `python` representation strings (literals only) which is sometimes provided by the internal logs of TAs for example.  Once the output is converted to json, other JSON specific commands can be used to manipulate the data.  
+
+
+## Tutorial
+Additional content and run-anywhere examples are available on [[Search Examples: jsonformat]].
