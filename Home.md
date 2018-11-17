@@ -1,6 +1,8 @@
 # JMESPath for Splunk Docs
 
-Welcome to the official docs for the JMESPath app for Splunk!
+Welcome to the official docs for the JMESPath app for Splunk!  
+
+[[What is this JMESPath thing?|What is JMESPath]]
 
 Splunk users can download and install the latest release from [SplunkBase](https://splunkbase.splunk.com/app/3237/).
 Developers can get early access to upcoming release and contribute to this app on [GitHub](https://github.com/Kintyre/jmespath).
