@@ -16,6 +16,10 @@ This app adds 2 new search commands to your Splunk instance:
     jmespath "<jmespath-string>" [input=<field>] [output=<field>] [default=<string>]
     jsonformat [indent=<int>] [order=undefined|preserve|sort] <field> [AS <field>]
 
+**Full command reference:**
+
+ * [[jmespath|Command Reference jmespath]]
+ * [[jsonformat|Command Reference jsonformat]]
 
 
 ## Tutorial
