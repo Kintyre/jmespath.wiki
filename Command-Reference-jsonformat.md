@@ -28,5 +28,35 @@ Note:  This is an unsupported feature.
 By default, input is expected to be `json`.   However, this command can be used to parse `python` representation strings (literals only) which is sometimes provided by the internal logs of TAs for example.  Once the output is converted to json, other JSON specific commands can be used to manipulate the data.  
 
 
+## Examples
+
+### Redirecting the formatted string to a another field
+Format a JSON string and store redirect the formatted output in a new field
+```
+... | jsonformat json as json_formatted
+```
+
+### Validating JSON
+Validate a JSON field and show all invalid values
+
+```
+... | jsonformat myfield errors=myfield_errors | where myfield_errors!="none"
+```
+
+### Format and sort JSON keys
+Format the body of a JSON event and sort hashes by key.  This produces a consistent or "canonical" type output.
+
+```
+... | jsonformat order=sort
+```
+
+### Comparing JSON objects
+If you suspect that 2 objects are the same, but may differ in whitespace or key sort order, then use `jsonformat` to facilitate the comparison.
+```
+... | jsonformat order=sort a as a_sorted, b as b_sorted | where a_sorted!=b_sorted | table a_sorted b_sorted
+```
+
+
+
 ## Tutorial
 Additional content and run-anywhere examples are available on [[Search Examples: jsonformat]].
