@@ -58,3 +58,7 @@ Extract nested JSON from `additionalTagets` contained within an Office 365 Azure
 ```
 jmespath output=additionalTargets "ExtendedProperties[?Name=='additionalTargets'].Value | from_string(@)"
 ```
+
+
+## Tutorial
+Additional content and run-anywhere examples are available on [[Search Examples: jmespath]].
