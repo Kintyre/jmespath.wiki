@@ -2,7 +2,7 @@
 
 Reformat, validate, and/or reorder a json event or field(s)
 
-## Synt
+## Syntax
 ```
 jsonformat (indent=<int>)? (order=(undefined|preserve|sort))? (errors=<field>)? (input_mode=(json|python))? (<field> (as <field>)?)*
 ```
