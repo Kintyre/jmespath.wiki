@@ -1,8 +1,5 @@
 # Common data formats
 
-## AWS
-
-
 ## Office 365 management events
 
 Example events from a search like this:
@@ -116,6 +113,111 @@ Use a single `jmespath` command to extract multiple fields at once to avoid mult
     ... | jmespath output=ep.*UPN "{target:ExtendedProperties[?Name=='targetUPN'].Value|[0], actor:ExtendedProperties[?Name=='actorUPN'].Value|[0]}"
 
 Note:  This results in `ep.targetUPN` and `ep.actorUPN`, but both are an array with a single string element.  Needs some review.
+
+
+
+## AWS
+
+Here is a typical AWS CloudTrail log showing a request to start instances.  In this example, we've started 2 instances at the same time and want to review the state of the instances both before and after the command was processed.  This information is at the top of the JSON payload in a section called `responseElements`.
+
+```json
+{
+    "eventID": "a9c98349-e77a-4446-8995-d6f360cb9d15",
+    "responseElements": {
+        "instancesSet": {
+            "items": [
+                {
+                    "previousState": {
+                        "name": "stopped",
+                        "code": 80
+                    },
+                    "instanceId": "i-c103dcc9",
+                    "currentState": {
+                        "name": "pending",
+                        "code": 0
+                    }
+                },
+                {
+                    "previousState": {
+                        "name": "stopped",
+                        "code": 80
+                    },
+                    "instanceId": "i-d206eb9c",
+                    "currentState": {
+                        "name": "stopped",
+                        "code": 80
+                    }
+                }
+            ]
+        }
+    },
+    "requestParameters": {
+        "instancesSet": {
+            "items": [
+                {
+                    "instanceId": "i-c103dcc9"
+                },
+                {
+                    "instanceId": "i-d206eb9c"
+                }
+            ]
+        }
+    },
+    "eventVersion": "1.01",
+    "sourceIPAddress": "signin.amazonaws.com",
+    "userAgent": "signin.amazonaws.com",
+    "eventName": "StartInstances",
+    "eventTime": "2018-11-16T19:04:44Z",
+    "userIdentity": {
+        "sessionContext": {
+            "attributes": {
+                "creationDate": "2014-05-02T23:59:08Z",
+                "mfaAuthenticated": "false"
+            }
+        },
+        "type": "IAMUser",
+        "invokedBy": "signin.amazonaws.com",
+        "accessKeyId": "KR4ZYM0NK3YN00DL3BOA",
+        "arn": "arn:aws:iam::987654321955:user/bitcoin_miner",
+        "accountId": "987654321955",
+        "userName": "bitcoin_miner",
+        "principalId": "AIDAJRC0ULS3NU43KZZEA"
+    },
+    "requestID": "ee81767e-c8b0-4445-a69b-2c7c052ba32b",
+    "eventSource": "ec2.amazonaws.com",
+    "awsRegion": "us-west-2"
+}
+```
+
+The information we are looking for can be extracted with following `jmespath` command:
+
+```
+... | jsonformat | jmespath output=response "responseElements.instancesSet.items[].{instanceId: instanceId, state_now:currentState.name, state_before:previousState.name}" 
+```
+
+This results in the following output:
+
+| response |
+| -------- |
+| `{"state_before": "stopped", "state_now": "pending", "instanceId": "i-c103dcc9"}` |
+| `{"state_before": "stopped", "state_now": "stopped", "instanceId": "i-d206eb9c"}` |
+
+
+ Note that since the output is provided in JSON format (because our response is returns an array), multiple values are reutrned in the same field. Therefore we can use some simple post-processing to split this out into individual fields across 2 events.
+
+Here's an example with post-processing included:
+
+```
+... | jsonformat | jmespath output=response "responseElements.instancesSet.items[].{instanceId: instanceId, state_now:currentState.name, state_before:previousState.name}" | mvexpand response | spath input=response | table instanceId state_now, state_before
+```
+
+| instanceId | state_now | state_before |
+| ---------- | --------- | ------------ |
+| i-c103dcc9 |  pending  | stopped |
+| i-d206eb9c |  stopped  | stopped |
+
+From this output we can clearly see that there's an issue with `i-d206eb9c`, because dispite our start request, it's still in the stopped state.
+
 
 
 # Uses case still under development
