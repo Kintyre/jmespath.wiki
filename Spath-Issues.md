@@ -1,6 +1,9 @@
 ## What's wrong with Spath?
 
-In general Splunk's `spath` command is great.  It works with both XML and JSON and it's fairly straight forward to use.  However, one area where `spath` struggles is with arrays.  This limitation is also clearly seen with Splunk's automatic JSON field extraction.
+In a word:  **arrays**
+
+In general Splunk's `spath` command is great.  It works with both XML and JSON and it's fairly straightforward to use.  However, one area where `spath` struggles is with arrays.  This limitation is also clearly seen with Splunk's automatic JSON field extraction.
+
 While these issues can often be avoided in simple homogeneous arrays, that's not always the case.  Sometimes data is messy.
 
 ### Example 1
@@ -83,7 +86,7 @@ This produces a much more confusing set of new multivalued fields:
 From this output, both *name* and *worst_food* are still retrievable, but how would you know that *ex-wife* is the field that goes with `records{}.Value{}` rather than being estranged from *steak*?
 
 Test this for yourself in Splunk:
- ```
+```
 | makeresults | eval _raw="{\"records\":[{\"Name\":\"name\",\"Value\":\"Ron Swanson\"},{\"Name\":\"worst_food\",\"Value\":\"salad\"},{\"Name\":\"ex-wife\",\"Value\":[\"Tammy one\",\"Tammy two\"]},{\"Name\":\"best_food\",\"Value\":\"steak\"}]}" spath
 ```
 
@@ -91,6 +94,7 @@ Test this for yourself in Splunk:
 
 The same problem happens if the keys vary per item in the array.  For examples, say an array captures changes and current values at the same time:
 
+```json
 {
     "records": [
         {
@@ -106,10 +110,12 @@ The same problem happens if the keys vary per item in the array.  For examples, 
             "Name": "ex-wife",
             "OldValue": "Tammy one",
             "NewValue": "Tammy two"
-            ]
         }
     ]
 }
+```
+
+**INCOMPLETE EXAMPLE**
 
 ### Example 4 
 
@@ -142,6 +148,19 @@ This results in fields that look like this:
 | --------- | ------------- | ---------------------------- | ---------------------------------------------- | --------------------- | ------------- |
 StrongAuthenticationRequirement | Included Updated Properties| StrongAuthenticationRequirement | * |2018-11-08T19:37:42.7363619Z | 1 | null
 
+
+| **field name** | **value** |
+| ---------------- | ---------- |
+| `{}.Name` | StrongAuthenticationRequirement |
+| `{}.NewValue` | Included Updated Properties |
+|`{}.NewValue{}.RelyingParty` | * |
+|`{}.NewValue{}.RememberDevicesNotIssuedBefore` | StrongAuthenticationRequirement |
+|`{}.NewValue{}.State` | 1|
+| `{}.OldValue` | null |
+
+
+
+Note the use of the `{}.` prefix for all the fields.  That's because the data is in an array without a named top-level key.
 That's a mess.  Good luck.
 
 
@@ -156,10 +175,17 @@ Test this for yourself in Splunk:
 
 Note that in all the above example we ignored that fact that simply having multi-value fields line up horizontally is good enough, but the reality is that still a bit of clever search magic is required to make this type of output usable.  This topic is explored more deeply on other pages, but for now let's leave you with one example.
 
-Revisiting example 1, since it's the simplist.  This is what's reqiured to get Name/Value into their own fields and process them in pairs.
+Revisiting example 1, since it's the simplest.  This is what's required to get Name/Value into their own fields and process them in pairs.
 ```
-| makeresults | eval _raw="{\"records\":[{\"Name\":\"name\",\"Value\":\"Ron Swanson\"},{\"Name\":\"worst_food\",\"Value\":\"salad\"},{\"Name\":\"ex-wife\",\"Value\":\"Tammy\"}]}" | spath | fields - _* 
-| eval records=mvzip('records{}.Name', 'records{}.Value', "::DELIM::") | mvexpand records | fields - records{}.* | eval records=split(records, "::DELIM::") | eval Name=mvindex(records,0) | eval Value=mvindex(records,1) | fields - records
+| makeresults | eval _raw="{\"records\":[{\"Name\":\"name\",\"Value\":\"Ron Swanson\"},{\"Name\":\"worst_food\",\"Value\":\"salad\"},{\"Name\":\"ex-wife\",\"Value\":\"Tammy\"}]}"
+| spath | fields - _* 
+| eval records=mvzip('records{}.Name', 'records{}.Value', "::DELIM::")
+| mvexpand records
+| fields - records{}.*
+| eval records=split(records, "::DELIM::")
+| eval Name=mvindex(records,0)
+| eval Value=mvindex(records,1)
+| fields - records
 ```
 
 The output looks like:
@@ -171,4 +197,3 @@ The output looks like:
 |ex-wife | Tammy |
 
 This may look similar to the results in example one.  The big difference is that now these values all within their own events. They are no longer multivalued fields part of a single event.  This means that you can now manipulate this data using normal field operation instead of being limited to the various `mv*()` functions of `eval`.
-
