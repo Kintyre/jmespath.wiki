@@ -7,7 +7,7 @@
      * [[quoting|Quoting]]
      * [[output modes|Jmespath Output Modes]]
    * [[jsonformat|Command Reference jsonformat]]
- * Tutorial (Search examples)
+ * [[Tutorial]] (Search examples)
    * [[jmespath|Search Examples: jmespath]]
    * [[jsonformat|Search Examples: jsonformat]]
 * [[Change Log]]
