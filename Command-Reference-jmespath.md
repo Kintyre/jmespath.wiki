@@ -36,12 +36,13 @@ If you're already fairly familiar with the `spath` syntax that Splunk's native J
 | **Example** | **`spath` syntax** | **`jmespath` syntax** |
 | ----------- | ----------- | ------------- |
 | Simple object mapping | `cve.affects.vendor` | `cve.affects.vendor` |
-| Array references | `cve.affects.vendor.vendor_data{}` | `cve.affects.vendor.vendor_data[]` | 
-| Array index reference | `cve.affects.vendor.vendor_data{0}` | `cve.affects.vendor.vendor_data[0]` | 
+| Array references | `cve.affects.vendor.vendor_data{}` | `"cve.affects.vendor.vendor_data[]"` | 
+| Array index reference | `cve.affects.vendor.vendor_data{0}` | `"cve.affects.vendor.vendor_data[0]"` | 
 
 **Tips:**
  * Use a `.` between keys, like in `spath`.
- * Convert `{}` to `[]` for array syntax.  This works for both indicating an array and referencing a specific offset. 
+ * Convert `{}` to `[]` for array syntax.  This works for both indicating an array and referencing a specific offset.
+ * Jmespath queries should generally be quoted because otherwise `[]` is interpreted as a subsearches.  Avoid misleading error messages.
 
 Often the translation is rather simple.  But keep in mind that `jmespath` really excels at the more complex use cases, which cannot be expressed in `spath` at all.  So the table above is really just to help you get started.
 
