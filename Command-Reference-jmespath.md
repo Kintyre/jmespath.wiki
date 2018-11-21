@@ -33,16 +33,20 @@ Use double quotes to reference keys that contain unusual characters.  This allow
 ### Converting from SPATH?
 If you're already fairly familiar with the `spath` syntax that Splunk's native JSON extraction tool uses, than you can often convert an spath query to a jmespath query.
 
-| **Example** | **`spath` syntax** | **`jmespath` syntax** | **Notes** | 
-| ----------- | ----------- | ------------- | ---------- |
-| Simple object mapping | `cve.affects.vendor` | `cve.affects.vendor` |  Same.  Use a `.` between keys. |
-| Array references | `cve.affects.vendor.vendor_data{}` | `cve.affects.vendor.vendor_data[]` | Use `[]` rather than `{}` to indicate an array | 
-| Array index reference | `cve.affects.vendor.vendor_data{0}` | `cve.affects.vendor.vendor_data[0]` | Get the first item in the array.  Again `[n]` rather than `{n}` | 
+| **Example** | **`spath` syntax** | **`jmespath` syntax** |
+| ----------- | ----------- | ------------- |
+| Simple object mapping | `cve.affects.vendor` | `cve.affects.vendor` |
+| Array references | `cve.affects.vendor.vendor_data{}` | `cve.affects.vendor.vendor_data[]` | 
+| Array index reference | `cve.affects.vendor.vendor_data{0}` | `cve.affects.vendor.vendor_data[0]` | 
+
+**Tips:**
+ * Use a `.` between keys, like in `spath`.
+ * Convert `{}` to `[]` for array syntax.  This works for both indicating an array and referencing a specific offset. 
 
 Often the translation is rather simple.  But keep in mind that `jmespath` really excels at the more complex use cases, which cannot be expressed in `spath` at all.  So the table above is really just to help you get started.
 
 #### When to use `jmespath` vs `spath`?
-There are many things `spath` can do that `jmespath` cannot, like process XML or recursively extract all fields from an event.  As a native command, `spath` will always have a performance advantage over `jmespath`.  The goal of the `jmespath` command is to provide a solution for complex JSON field extraction needs, not to replace `spath`. 
+There are many things `spath` can do that `jmespath` cannot, like process XML or recursively extract all fields from an event.  As a native command, `spath` will always have a performance advantage over `jmespath`.  When return a complex JSON object, `spath` will return the original string preserving spaces and key order, whereas `jmsepath` may reorder keys and change spacing.  (The goal of the `jmespath` command is to provide a solution for complex JSON field extraction needs, not to replace `spath`. 
 
 So which should I use?  Well, if switching to `jmespath` can simplify your search and replace a half-dozen commands, then do it.  If `spath` is getting the job done, then great; there's no value in a one to one replacement for simple field extractions.   
 
