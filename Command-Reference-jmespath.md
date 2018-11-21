@@ -10,7 +10,7 @@ jmespath "<jmespath-string>" (input=<field>)? (output=<wc-field>)? (default=<str
 
 Extract and pre-process data from a JSON document using the standard JMESPath query syntax If no input field is specified, then raw event will be assumed.
 
-Syntax help and tutorials available at jmespath.org
+Syntax help and tutorials available at [jmespath.org](http://jmespath.org/)
 
 ## Custom Functions
 In addition to the default functions offered by JMESpath, the following functions were added to simplify common Splunk use cases:
