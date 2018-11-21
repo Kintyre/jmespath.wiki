@@ -26,12 +26,4 @@ This app adds 2 new search commands to your Splunk instance:
 
 ## Tutorial
 
-Throughout this documentation you'll find many "run-anywhere" examples that are intended to allow new users to quickly test out new concepts with minimal effort.  Nearly all of these *do* require that you have already install `jmespath` in your Splunk environment first.   You should be able to simply copy-n-paste the entire example and be testing it on your local instance within a few seconds.
-
-While often ugly, these example do allow you to easily have an up-and-running example without requiring that you have the exact same JSON events or data feed available locally.  You can test out a concept quickly and easily without fear of damaging anything.
-
-Here's a trivial example to get you started:
-```
-| makeresults | eval _raw="{\"doc\":{\"jmespath\":\"JMESPath rocks\"}}"
-| jmespath output=newfield doc.jmespath | table newfield
-```
+Throughout this documentation you'll find many "run-anywhere" examples that are intended to allow new users to quickly test out new concepts with minimal effort.  The benefit of run-anywhere examples is that you don't have to setup ingestion or subscribe to a particular service to try these out.  You can test out a concept quickly and easily without fear of damaging anything.  See the [[Tutorial]] page to get started.
