@@ -17,3 +17,8 @@ Here's a trivial example to get you started:
 | makeresults | eval _raw="{\"doc\":{\"jmespath\":\"JMESPath rocks\"}}"
 | jmespath output=newfield doc.jmespath | table newfield
 ```
+
+## JMESPath Tutorial
+If you're looking to learn JMESPath, check out the [JMESPath Tutorial](http://jmespath.org/tutorial.html).
+
+Keep in mind that while all the syntax is the same, the _JMESPath for Splunk app_ does add several custom functions to the language.  Therefore some examples that work in Splunk will not work in the online JMESPath evaluator in the tutorial.
