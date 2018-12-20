@@ -96,7 +96,7 @@ Output:
 ### Extract the nested JSON
 Pull out the `targetUpdatedProperties` Value and parse it
 ```
-... | jmespath output=props "ExtendedProperties[?Name=='targetUpdatedProperties'].Value | from_string(@[0])
+... | jmespath output=props "ExtendedProperties[?Name=='targetUpdatedProperties'].Value | from_string(@[0])"
 ````
 
 Output:
