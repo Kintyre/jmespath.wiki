@@ -1,6 +1,13 @@
 
 ## Pre 2.0 releases
 
+ * 1.9.4 (March 20, 2019) Fifth public 2.0 release candidate
+   * Several minor bug fixes.
+   * Added a new output mode to jsonformat that allows for the creation of run-anywhere examples. Use  `output_mode=makeresults`
+   * Update `jsonformat` to use order preservation by default.  (You can revert to the older, faster, behavior with `order=undefined`).
+   * External library refresh:  jmespath 0.9.4 and splunk-sdk 1.6.6
+   * Many docs updates and typo fixes.
+
  * 1.9.4 (Nov 14, 2018) Fourth public 2.0 release candidate
    * Fix bug with mvlist inputs.  (More of a just-dont-crash-workaround for the moment).
    * Enhance output so that mvfields are only used as needed.   Also eliminated the scenario where a single value could be unnecessarily wrapped in a single item list
