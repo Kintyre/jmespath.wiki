@@ -1,6 +1,17 @@
 
 ## Pre 2.0 releases
 
+ * 1.9.5 (July 17, 2020) Splunk 8 support
+    * Add support for Splunk 8 using Python 3.  (earlier versions worked fine on Splunk 8, but used Python 2)
+    * Update python libraries:
+      * jmespath 0.9.4 -> 0.10.0
+       * splunk-sdk 1.6.6 -> 1.6.13
+       * six 1.15.0 (new)
+    * Removed newlines from the `jsonformat output=makeresults` output.  Whoops.
+    * Add Python 3 optimization for `jsonformat order=preserve`.
+    * Minor internal exception handling improvements
+    * Logging level is now WARNING by default; less noise.
+
  * 1.9.4 (March 20, 2019) Fifth public 2.0 release candidate
    * Several minor bug fixes.
    * Added a new output mode to jsonformat that allows for the creation of run-anywhere examples. Use  `output_mode=makeresults`
