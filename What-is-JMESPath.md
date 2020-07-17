@@ -8,9 +8,9 @@ JMESPath is used prominently in a few other projects/tools that you have already
 
 ## What JMESPath is NOT
 
-Be careful not to confuse JMESPath with the following.  While they all share some commonalities:
+Be careful not to confuse JMESPath with the following.  While they all share the same goal, and some overlapping syntax, they are all different from JMESPath:
 
- * The `jq` command
+ * The `jq` command.  (`jq` vs `jp` Confused yet?)
  * jsonpath
  * Splunk's `spath` command.
 
