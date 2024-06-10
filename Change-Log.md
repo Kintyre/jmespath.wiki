@@ -4,9 +4,9 @@
  * 1.9.8 (June 10, 2024) Permissions fix
    * Change permissions for the 'jmespath' and 'jsonformat' command so that all users to run them, not just users that inherit the default 'users' role. (Bug found & fixed by Paul Wernau)
  * 1.9.7 (September 21, 2023) Internal re-packaging and library updates
-  * Update Splunk SDK to 1.74
-  * Jmespath 1.0.1
-  * Optimization/fix by Alessandro Serpi.
+   * Update Splunk SDK to 1.74
+   * Jmespath 1.0.1
+   * Optimization/fix by Alessandro Serpi.
  * 1.9.6 (July 17, 2020) - Python 3 by default
  * 1.9.5 (July 17, 2020) Splunk 8 support
     * Add support for Splunk 8 using Python 3.  (earlier versions worked fine on Splunk 8, but used Python 2)
